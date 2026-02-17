@@ -1,0 +1,16 @@
+.oe_form .gb-kpis .oe_form_field { margin-bottom: 6px; }
+.oe_form .oe_progressbar_value{
+	transition: width 0.3s ease;
+}
+.oe_form .gb-kpis .ui-progressbar-value { background-image: none !important;}
+.oe_form .gb-kpis.decoration-info .ui-progressbar-value,
+.oe_form .gb-kpis.gb-info .ui-progressbar-value { background-color: #059426 !important; }
+.oe_form .gb-kpis.decoration-warning .ui-progressbar-value,
+.oe_form .gb-kpis.gb-warning .ui-progressbar-value { background-color: #f0ad4e !important; }
+.oe_form .gb-kpis.decoration-danger .ui-progressbar-value,
+.oe_form .gb-kpis.gb-danger .ui-progressbar-value { background-color: #d9534f !important; }
+
+.oe_form .gb-kpis.decoration-warning .oe_form_field { color: #8a6d3b; }
+.oe_form .gb-kpis.decoration-danger .oe_form_field { color: #843534; }
+
+

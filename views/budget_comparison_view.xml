@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="view_budget_comparison_form" model="ir.ui.view">
+			<field name="name">budget.comparison.form</field>
+			<field name="model">budget.comparison</field>
+			<field name="arch" type="xml">
+				<form string="Comparaison de Budget" version="7.0" create="false">
+					<div class="oe_title" style="position: relative;width:100%;">
+						<h1 style="display: inline-block; vertical-align: middle;">
+							<hgroup style="display: flex; align-items: center; gap: 8px;">
+								<label string="Comparaison de Budget" class="oe_inline" style="margin-right: 10px; margin-bottom: 0; line-height: 24px;"/>
+							</hgroup>
+						</h1>
+						<button name="export_comparison_to_excel" string="Exporter" type="object" class="oe_highlight" icon="gtk-go-down" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%);"/>
+					</div>
+					<group col="6">
+						<field name="date_reference"/>
+						<field name="compare_year"/>
+					</group>
+
+					
+					<group string="Totaux (période)" col="4">
+					<group string="Année N">
+						<field name="budget_current_id" readonly="1"/>
+						<field name="currency_id" invisible="1"/>
+						<field name="currency_symbol" invisible="1"/>
+						<field name="total_planned_current" invisible="1"/>
+						<field name="total_practical_current" invisible="1"/>
+						<field name="total_planned_current_fmt" string="Planifié (année) N" readonly="1"/>
+						<field name="total_practical_current_fmt" string="Réalisé (période) N" readonly="1"/>
+						<field name="percent_current" readonly="1"/>
+					</group>
+					<group string="Année Nc">
+						<field name="budget_compare_id" readonly="1"/>
+						<field name="total_planned_compare" invisible="1"/>
+						<field name="total_practical_compare" invisible="1"/>
+						<field name="total_planned_compare_fmt" string="Planifié (année) Nc" readonly="1"/>
+						<field name="total_practical_compare_fmt" string="Réalisé (période) Nc" readonly="1"/>
+						<field name="percent_compare" readonly="1"/>
+					</group>
+						<group string="Écart de taux">
+							<field name="difference_percent" readonly="1"/>
+						</group>
+					</group>
+
+					<group string="Filtres" col="6">
+						<field name="budget_post_ids" widget="many2many_tags" placeholder="Sélectionner des postes budgétaires"/>
+						<field name="account_ids" widget="many2many_tags" placeholder="Sélectionner des comptes comptables"/>
+						<field name="analytic_account_ids" widget="many2many_tags" placeholder="Sélectionner des comptes analytiques"/>
+						<field name="rate_change_filter"/>
+						<field name="line_limit"/>
+					</group>
+					<notebook>
+						<page string="Détails par Poste">
+							<field name="line_ids" nolabel="1" colspan="6" context="{'default_wizard_id': active_id}" readonly="1">
+							<tree string="Détails par Poste Budgétaire" editable="bottom" create="0" delete="0">
+								<field name="budget_post_code" string="Code Poste"/>
+								<field name="budget_post_id" string="Description Poste"/>
+								<field name="currency_symbol" invisible="1"/>
+								<field name="planned_current" invisible="1"/>
+								<field name="practical_current" invisible="1"/>
+								<field name="planned_compare" invisible="1"/>
+								<field name="practical_compare" invisible="1"/>
+								<field name="planned_current_fmt" string="Planifié N"/>
+								<field name="practical_current_fmt" string="Réalisé N"/>
+								<field name="percent_current"/>
+								<field name="planned_compare_fmt" string="Planifié Nc"/>
+								<field name="practical_compare_fmt" string="Réalisé Nc"/>
+								<field name="percent_compare"/>
+								<field name="difference_percent"/>
+							</tree>
+							</field>
+							<group col="6" style="margin-top:6px;">
+								<field name="page_info" nolabel="1" readonly="1" style="float:left;"/>
+								<div style="float:right;">
+								<button name="action_prev" string="Précédent" type="object"/>
+								<button name="action_next" string="Suivant" type="object"/>
+								</div>
+							</group>
+						</page>
+						<page string="Comptes Comptables">
+							<field name="account_detail_ids" nolabel="1" colspan="6" readonly="1">
+							<tree string="Détails par Compte Comptable" editable="bottom" create="0" delete="0">
+								<field name="budget_post_code" string="Code Poste"/>
+								<field name="budget_post_name" string="Nom Poste"/>
+								<field name="account_code" string="Code Compte"/>
+								<field name="account_name" string="Nom Compte"/>
+								<field name="currency_symbol" invisible="1"/>
+								<field name="practical_current" invisible="1"/>
+								<field name="practical_compare" invisible="1"/>
+								<field name="difference_amount" invisible="1"/>
+								<field name="practical_current_fmt" string="Réalisé N"/>
+								<field name="practical_compare_fmt" string="Réalisé Nc"/>
+								<field name="difference_amount_fmt" string="Écart Montant"/>
+								<field name="difference_percent"/>
+							</tree>
+							</field>
+						</page>
+						<page string="Comptes Analytiques">
+							<field name="analytic_detail_ids" nolabel="1" colspan="6" readonly="1">
+							<tree string="Détails par Compte Analytique" editable="bottom" create="0" delete="0">
+								<field name="budget_post_code" string="Code Poste"/>
+								<field name="budget_post_name" string="Nom Poste"/>
+								<field name="analytic_account_code" string="Code Analytique"/>
+								<field name="analytic_account_name" string="Nom Analytique"/>
+								<field name="currency_symbol" invisible="1"/>
+								<field name="practical_current" invisible="1"/>
+								<field name="practical_compare" invisible="1"/>
+								<field name="difference_amount" invisible="1"/>
+								<field name="practical_current_fmt" string="Réalisé N"/>
+								<field name="practical_compare_fmt" string="Réalisé Nc"/>
+								<field name="difference_amount_fmt" string="Écart Montant"/>
+								<field name="difference_percent"/>
+							</tree>
+							</field>
+						</page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+		<record id="action_budget_comparison" model="ir.actions.act_window">
+			<field name="name">Comparaison de Budget</field>
+			<field name="res_model">budget.comparison</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">inline</field>
+			<field name="context">{}</field>
+
+		</record>
+
+		
+	</data>
+</openerp>

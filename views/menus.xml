@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        
+        <menuitem id="menu_budget_analytics_root"
+                  name="Gestion Budgétaire"
+                  sequence="25"/>
+
+        
+        <menuitem id="menu_budget_dashboard"
+                  name="Analyse des Budgets"
+                  parent="menu_budget_analytics_root"
+                  sequence="10"/>
+        
+        <menuitem id="menu_budget_dashboard_main"
+                  name="Tableau de bord"
+                  parent="menu_budget_dashboard"
+                  action="action_budget_dashboard"
+                  sequence="10"/>
+        
+        <menuitem id="menu_budget_detailed_analysis"
+                  name="Analyse Détaillée"
+                  parent="menu_budget_dashboard"
+                  action="action_budget_detailed_analysis"
+                  sequence="20"/> 
+        <menuitem id="menu_budget_comparison"
+				  name="Comparaison"
+				  parent="menu_budget_dashboard"
+				  action="action_budget_comparison"
+				  sequence="30"/>     
+
+    <menuitem id="menu_budget_forecast"
+          name="Prévision"
+          parent="menu_budget_dashboard"
+          sequence="40"/>
+
+    <menuitem id="menu_budget_forecast_estimation"
+      name="Estimation"
+      parent="menu_budget_forecast"
+      action="gestion_budgetaire.action_budget_forecast_estimation"
+      sequence="10"/>
+
+    <menuitem id="menu_budget_forecast_scenario"
+      name="Scénario"
+      parent="menu_budget_forecast"
+      action="gestion_budgetaire.action_budget_forecast_scenario"
+      sequence="20"/>
+  
+
+
+
+        <menuitem id="menu_budget_management"
+                  name="Gestion des Budgets"
+                  parent="menu_budget_analytics_root"
+                  sequence="20"/>
+        
+        <menuitem id="menu_crossovered_budget"
+                  name="Budgets"
+                  parent="menu_budget_management"
+                  action="account_budget.act_crossovered_budget_view"
+                  sequence="10"/>
+        
+        <menuitem id="menu_budget_lines"
+                  name="Lignes de Budget"
+                  parent="menu_budget_management"
+                  action="account_budget.act_crossovered_budget_lines_view"
+                  sequence="20"/>
+
+        <record id="action_budget_line_revisions" model="ir.actions.act_window">
+            <field name="name">Révisions des lignes</field>
+            <field name="res_model">budget.line.revision</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+        </record>
+        <menuitem id="menu_budget_line_revisions"
+                  name="Révisions de budget"
+                  parent="menu_budget_management"
+                  action="action_budget_line_revisions"
+                  sequence="30"/>
+
+
+        
+        <menuitem id="menu_budget_config"
+                  name="Configuration"
+                  parent="menu_budget_analytics_root"
+                  sequence="30"/>
+        
+        
+        <record id="action_analytic_account_form" model="ir.actions.act_window">
+            <field name="name">Comptes Analytiques</field>
+            <field name="res_model">account.analytic.account</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_analytic_accounts"
+                  name="Comptes Analytiques"
+                  parent="menu_budget_config"
+                  action="action_analytic_account_form"
+                  sequence="10"/>
+
+        
+        <menuitem id="menu_budget_posts"
+                  name="Postes Budgétaires"
+                  parent="menu_budget_config"
+                  action="account_budget.open_budget_post_form"
+                  sequence="20"/>
+
+        <menuitem id="menu_budget_notification_root"
+                  name="Notifications"
+                  parent="menu_budget_config"
+                  sequence="50"/>
+
+        <menuitem id="menu_budget_notification_settings"
+                  name="Paramètres"
+                  parent="menu_budget_notification_root"
+                  action="action_budget_notification_settings"
+                  sequence="10"/>
+
+        <menuitem id="menu_budget_notification_logs"
+                  name="Journal"
+                  parent="menu_budget_notification_root"
+                  action="action_budget_notification_logs"
+                  sequence="20"/>
+            
+
+
+
+    </data>
+</openerp>

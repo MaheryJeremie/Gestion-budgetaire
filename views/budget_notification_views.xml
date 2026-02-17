@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+  <data>
+
+    <record id="view_budget_notification_setting_tree" model="ir.ui.view">
+      <field name="name">budget.notification.setting.tree</field>
+      <field name="model">budget.notification.setting</field>
+      <field name="arch" type="xml">
+        <tree string="Paramètres de notification">
+          <field name="name"/>
+          <field name="receive_notif"/>
+          <field name="notify_scope"/>
+          <field name="budget_id"/>
+          <field name="last_run"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_budget_notification_setting_form" model="ir.ui.view">
+      <field name="name">budget.notification.setting.form</field>
+      <field name="model">budget.notification.setting</field>
+      <field name="arch" type="xml">
+        <form string="Paramètre de notification">
+          <header>
+            <button name="action_check_and_notify_now" type="object" string="Envoyer une notification maintenant" class="oe_highlight"/>
+          </header>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="receive_notif"/>
+              <field name="notify_scope"/>
+              <field name="budget_id"/>
+              <field name="last_run" readonly="1"/>
+            </group>
+            <notebook>
+              <page string="Seuils">
+                <field name="threshold_ids" context="{'default_setting_id': active_id}">
+                  <tree string="Seuils">
+                    <field name="apply_to"/>
+                    <field name="percent"/>
+                    <field name="budget_post_id"/>
+                    <field name="name"/>
+                  </tree>
+                  <form string="Seuil de notification">
+                    <group>
+                      <field name="apply_to"/>
+                      <field name="percent"/>
+                      <field name="budget_post_id" attrs="{'invisible': [('apply_to', '=', 'budget')]}"/>
+                      <field name="name" readonly="1"/>
+                    </group>
+                  </form>
+                </field>
+              </page>
+              <page string="Destinataires">
+                <group>
+                  <field name="recipient_partner_ids" widget="many2many_tags"/>
+                  <field name="extra_emails" placeholder="ex: a@ex.com, b@ex.com"/>
+                </group>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_budget_notification_log_tree" model="ir.ui.view">
+      <field name="name">budget.notification.log.tree</field>
+      <field name="model">budget.notification.log</field>
+      <field name="arch" type="xml">
+        <tree string="Journal des notifications" create="false" edit="false" delete="false">
+          <field name="date_notified"/>
+          <field name="setting_id"/>
+          <field name="threshold_id"/>
+          <field name="budget_id"/>
+          <field name="budget_line_id"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="action_budget_notification_settings" model="ir.actions.act_window">
+      <field name="name">Notifications Budget</field>
+      <field name="res_model">budget.notification.setting</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help">Configurer les seuils et les destinataires. Les notifications sont automatiques et uniques par seuil.</field>
+    </record>
+
+    <record id="action_budget_notification_logs" model="ir.actions.act_window">
+      <field name="name">Journal Notifications</field>
+      <field name="res_model">budget.notification.log</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">tree</field>
+    </record>
+    
+
+  </data>
+</openerp>

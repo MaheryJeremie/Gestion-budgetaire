@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+  <data>
+  <template id="assets_backend" name="gestion_budgetaire assets" inherit_id="web.assets_backend">
+    <xpath expr="." position="inside">
+        <link rel="stylesheet" type="text/css" href="/gestion_budgetaire/static/src/css/budget.css"/>
+        <script src="/gestion_budgetaire/static/src/js/chart.min.js"></script>
+
+    <script type="text/javascript">
+    <![CDATA[
+    openerp.gestion_budgetaire = function (instance) {
+            // Apply dynamic class on KPI group based on consumption_rate value
+            function applyGbKpiDecoration(view) {
+                try {
+                    var $kpi = view.$el ? view.$el.find('.gb-kpis') : $(view).find('.gb-kpis');
+                    if (!$kpi.length) return;
+                    var v = 0;
+                    if (view.fields && view.fields.consumption_rate && typeof view.fields.consumption_rate.get_value === 'function') {
+                        v = parseFloat(view.fields.consumption_rate.get_value()) || 0;
+                    } else {
+                        // fallback: try to grab from progressbar text
+                        var txt = $kpi.find('.oe_progressbar').text() || '';
+                        var m = txt.match(/[0-9]+(\.[0-9]+)?/);
+                        v = m ? parseFloat(m[0]) : 0;
+                    }
+                    $kpi.removeClass('gb-info gb-warning gb-danger');
+                    var cls = (v >= 90) ? 'gb-danger' : ((v >= 75) ? 'gb-warning' : 'gb-info');
+                    $kpi.addClass(cls);
+                } catch (e) {
+                    // noop
+                }
+            }
+
+            function generateColors(count) {
+                var colors = [];
+                var saturation = 70;
+                var lightness = 55;
+                for (var i = 0; i < count; i++) {
+                    var hue = Math.floor(360 * i / count);
+                    colors.push('hsl(' + hue + ',' + saturation + '%,' + lightness + '%)');
+                }
+                return colors;
+            }
+
+            instance.web.form.FieldChart = instance.web.form.AbstractField.extend({
+                init: function () {
+                    this._super.apply(this, arguments);
+                    this._chart = null;
+                    this.$canvas = null;
+                },
+                _reset_canvas: function () {
+                    if (this._chart) {
+                        try { this._chart.destroy(); } catch (e) {}
+                        this._chart = null;
+                    }
+                    if (this.$canvas) {
+                        this.$canvas.remove();
+                        this.$canvas = null;
+                    }
+                    this.$canvas = $('<canvas style="width:100%;height:280px;margin:10px 0;"></canvas>');
+                    this.$el.empty().append(this.$canvas);
+                },
+                render_value: function () {
+                    var self = this;
+                    // Toujours repartir d'un canvas propre pour éviter les artefacts de tooltips
+                    this._reset_canvas();
+
+                    var data = this.get_value();
+                    if (!data) return;
+
+                    try {
+                        var cfg = JSON.parse(data);
+
+                        if (!cfg.options) cfg.options = {};
+                        // Réduire les animations pour des rendus fréquents lors des onchanges
+                        if (typeof cfg.options.animation === 'undefined') cfg.options.animation = false;
+
+                        if (cfg.data && cfg.data.datasets && cfg.data.datasets.length) {
+                            var dataset = cfg.data.datasets[0];
+                            if (!dataset.backgroundColor || dataset.backgroundColor.length < cfg.data.labels.length) {
+                                dataset.backgroundColor = generateColors(cfg.data.labels.length);
+                            }
+                        }
+
+                        if (cfg.type === 'doughnut') {
+                            cfg.options.legend = cfg.options.legend || {};
+                            cfg.options.legend.position = 'bottom';
+                            cfg.options.legend.labels = cfg.options.legend.labels || {};
+                            cfg.options.legend.labels.boxWidth = 10;
+                            cfg.options.legend.labels.fontSize = 10;
+                        }
+
+                        this._chart = new Chart(this.$canvas[0].getContext('2d'), cfg);
+                    } catch (e) {
+                        console.error('Erreur Chart.js:', e);
+                    }
+                },
+                destroy: function () {
+                    if (this._chart) {
+                        try { this._chart.destroy(); } catch (e) {}
+                        this._chart = null;
+                    }
+                    this._super.apply(this, arguments);
+                }
+            });
+
+            instance.web.form.widgets.add('chart_widget', 'instance.web.form.FieldChart');
+
+            // Hook FormView to update KPI decoration after record load
+            instance.web.FormView = instance.web.FormView.extend({
+                load_record: function(record) {
+                    var r = this._super(record);
+                    applyGbKpiDecoration(this);
+                    return r;
+                },
+            });
+        };
+        ]]>
+        </script>
+    </xpath>
+</template>
+
+
+  </data>
+</openerp>

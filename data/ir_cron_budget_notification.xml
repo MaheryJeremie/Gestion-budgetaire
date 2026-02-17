@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+  <data noupdate="1">
+    <record id="ir_cron_budget_notification_daily" model="ir.cron">
+      <field name="name">Budget Notifications - Minute Check (Test)</field>
+      <field name="model">budget.notification.setting</field>
+      <field name="state">code</field>
+      <field name="code">model.cron_check_budget_notifications()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">minutes</field>
+      <field name="numbercall">-1</field>
+      <field name="doall">False</field>
+      <field name="active">True</field>
+      <field name="nextcall">2025-12-16 01:28:00</field>
+    </record>
+  </data>
+</openerp>

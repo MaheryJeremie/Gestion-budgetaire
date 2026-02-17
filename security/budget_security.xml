@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="0">
+                <record id="module_category_budget_management" model="ir.module.category">
+            <field name="name">Gestion Budgétaire</field>
+            <field name="description">Gestion et pilotage des budgets</field>
+            <field name="sequence">15</field>
+        </record>
+
+        <record id="group_budget_user" model="res.groups">
+            <field name="name">Utilisateur Budget</field>
+            <field name="category_id" ref="module_category_budget_management"/>
+            <field name="comment">L'utilisateur peut consulter les budgets, tableaux de bord et analyses mais ne peut pas les modifier ou créer.</field>
+        </record>
+
+        <record id="group_budget_manager" model="res.groups">
+            <field name="name">Manager Budget</field>
+            <field name="category_id" ref="module_category_budget_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_budget_user'))]"/>
+            <field name="comment">Le manager peut créer et modifier des budgets, faire des révisions, configurer les notifications et exporter des données. Il ne peut pas supprimer les budgets principaux.</field>
+        </record>
+
+        <record id="group_budget_admin" model="res.groups">
+            <field name="name">Administrateur Budget</field>
+            <field name="category_id" ref="module_category_budget_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_budget_manager'))]"/>
+            <field name="comment">L'administrateur a tous les droits sur les budgets: création, modification, suppression et configuration complète du module.</field>
+        </record>
+
+    </data>
+</openerp>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_budget_dashboard_form" model="ir.ui.view">
+            <field name="name">budget.dashboard.form</field>
+            <field name="model">budget.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Dashboard Budget" version="7.0" create="false" editable="false">
+                    <div class="oe_title" style="position: relative;width:100%;">
+                        <h1 style="display: inline-block; vertical-align: middle;">
+                            <hgroup style="display: flex; align-items: center; gap: 8px;">
+                                <label string="Année :" class="oe_inline" style="margin-right: 10px; margin-bottom: 0; line-height: 24px;"/>
+                                <field name="year" placeholder="Année" class="oe_inline" style="vertical-align: middle;"/>
+                            </hgroup>
+                        </h1>
+                        <button name="export_dashboard_to_excel" string="Exporter" type="object" class="oe_highlight" icon="gtk-go-down" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%);"/>
+                    </div>
+                    <group col="4" string="Résumé Général" class="gb-kpis" 
+                        decoration-danger="consumption_rate &gt;= 90"
+                        decoration-warning="consumption_rate &gt;= 75 and consumption_rate &lt; 90"
+                        decoration-info="consumption_rate &lt; 75">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="currency_symbol" invisible="1"/>
+                            <field name="total_planned" invisible="1"/>
+                            <field name="total_practical" invisible="1"/>
+                            <field name="total_remaining" invisible="1"/>
+                            <field name="total_planned_fmt" string="Total Planifié"/>
+                            <field name="total_practical_fmt" string="Total Réalisé"/>
+                            <field name="total_remaining_fmt" string="Total Restant"/>
+                            <field name="consumption_rate" widget="float"/>                        
+                            <field name="consumption_progress" widget="progressbar"/>
+                            <field name="budget_status" widget="statusbar"/>
+                    </group>
+                        <group string="Visualisations Globales" colspan="4" col="4">
+                            <group col="4" colspan="4">
+                                <field name="chart_realised_budget"
+                                    widget="chart_widget"
+                                    nolabel="1"
+                                    colspan="4"/>
+                            </group>
+
+                            <group col="2" colspan="2">
+                                <group col="2" colspan="2">
+                                    <field name="top_analytic_limit" string="Nb éléments"/>
+                                </group>
+                                <field name="chart_analytic_donut"
+                                    widget="chart_widget"
+                                    nolabel="1"
+                                    colspan="2"/>
+                            </group>
+
+                            <group col="2" colspan="2">
+                                <group col="2" colspan="2">
+                                    <field name="top_account_limit" string="Nb éléments"/>
+                                </group>
+                                <field name="chart_account_polar"
+                                    widget="chart_widget"
+                                    nolabel="1"
+                                    colspan="2"/>
+                            </group>
+
+                        </group>
+
+                        
+                        <notebook>
+                            <page string="Postes Budgétaires">
+                                <group string="Filtres Postes" col="4">
+                                    <field name="budget_position_ids" widget="many2many_tags" placeholder="Sélectionner des postes budgétaires"/>
+                                </group>
+                                <group string="Répartition par Poste Budgétaire">
+                                        <field name="budget_line_ids" nolabel="1">
+                                        <tree string="Postes Budgétaires" editable="false" delete="false" create="false" default_order="practical_amount desc">
+                                            <field name="budget_position_code" string="Code Poste"/>
+                                            <field name="budget_position_id" string="Description Poste"/>
+                                            <field name="currency_symbol" invisible="1"/>
+                                            <field name="planned_amount" invisible="1"/>
+                                            <field name="practical_amount" invisible="1"/>
+                                            <field name="remaining_amount" invisible="1"/>
+                                            <field name="planned_amount_fmt" string="Montant Planifié"/>
+                                            <field name="practical_amount_fmt" string="Montant Réalisé"/>
+                                            <field name="remaining_amount_fmt" string="Montant Restant"/>
+                                            <field name="consumption_rate" string="Progression" widget="progressbar"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </page>
+                            
+                            <page string="Comptes Analytiques">
+                                <group string="Filtres Analytiques" col="4">
+                                    <field name="analytic_account_ids" widget="many2many_tags" placeholder="Sélectionner des comptes analytiques"/>
+                                    <field name="analytic_limit"/>
+                                </group>
+                                <group string="Répartition par Compte Analytique" col="4">
+                                    <field name="analytic_summary_ids" nolabel="1" colspan="4">
+                                        <tree string="Comptes Analytiques" editable="false" delete="false" create="false" default_order="amount desc">
+                                            <field name="analytic_account_id"/>
+                                            <field name="currency_symbol" invisible="1"/>
+                                            <field name="amount" invisible="1"/>
+                                            <field name="amount_fmt" string="Montant Réalisé"/>
+                                            <field name="percentage" string="Ratio montant/total realise (%)"/>
+                                        </tree>
+                                    </field>
+                                    <group col="4" style="margin-top:6px;">
+                                        <field name="analytic_page_info" nolabel="1" readonly="1" style="float:left;"/>
+                                        <div style="float:right;">
+					            <button name="action_analytics_prev" string="Précédent" type="object"/>
+                                            <button name="action_analytics_next" string="Suivant" type="object"/>
+					        </div>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Comptes Comptables">
+                                <group string="Filtres Comptes" col="4">
+                                    <field name="account_ids" widget="many2many_tags" placeholder="Sélectionner des comptes"/>
+                                    <field name="account_limit"/>
+                                </group>
+                                <group string="Répartition par Compte Comptable" col="4">
+                                    <field name="account_summary_ids" nolabel="1" colspan="4">
+                                        <tree string="Comptes Comptables" editable="false" delete="false" create="false" default_order="amount desc">
+                                            <field name="account_id"/>
+                                            <field name="currency_symbol" invisible="1"/>
+                                            <field name="amount" invisible="1"/>
+                                            <field name="amount_fmt" string="Montant Réalisé"/>
+                                            <field name="percentage" string="Ratio montant/total realise (%)"/>
+                                        </tree>
+                                    </field>
+                                    <group col="4" style="margin-top:6px;">
+                                        <field name="account_page_info" nolabel="1" readonly="1" style="float:left;"/>
+                                        <div style="float:right;">
+					            <button name="action_accounts_prev" string="Précédent" type="object"/>
+                                            <button name="action_accounts_next" string="Suivant" type="object"/>
+					        </div>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Analyse Detaillée">
+                                <group string="Analyse Croisée Analytique/Comptable/Poste budgetaire">
+                                    <button name="open_detailed_analysis" string="Ouvrir Analyse Détaillée" type="object" class="oe_highlight"/>
+                                    <separator string="Cette vue permet d'analyser les montants par compte analytique, par compte comptable et par poste budgetaire"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_budget_dashboard" model="ir.actions.act_window">
+            <field name="name">Dashboard Budget</field>
+            <field name="res_model">budget.dashboard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'default_year': datetime.datetime.now().year}</field>
+        </record>
+        
+        <record id="view_budget_dashboard_line_graph" model="ir.ui.view">
+            <field name="name">budget.dashboard.line.graph.pie</field>
+            <field name="model">budget.dashboard.line</field>
+            <field name="arch" type="xml">
+                <graph type="pie">
+                    <field name="budget_position_code" type="row"/>
+                    <field name="practical_amount" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <record id="view_budget_dashboard_analytic_graph" model="ir.ui.view">
+            <field name="name">budget.dashboard.analytic.graph.pie</field>
+            <field name="model">budget.dashboard.analytic</field>
+            <field name="arch" type="xml">
+                <graph type="pie">
+                    <field name="analytic_account_id" type="row"/>
+                    <field name="amount" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <record id="view_budget_dashboard_account_graph" model="ir.ui.view">
+            <field name="name">budget.dashboard.account.graph.pie</field>
+            <field name="model">budget.dashboard.account</field>
+            <field name="arch" type="xml">
+                <graph type="pie">
+                    <field name="account_id" type="row"/>
+                    <field name="amount" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+    </data>
+</openerp>

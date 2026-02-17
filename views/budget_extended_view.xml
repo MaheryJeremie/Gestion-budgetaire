@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+<record id="view_crossovered_budget_tree_extended" model="ir.ui.view">
+    <field name="name">crossovered.budget.tree.extended</field>
+    <field name="model">crossovered.budget</field>
+    <field name="inherit_id" ref="account_budget.crossovered_budget_view_tree"/>
+    <field name="arch" type="xml">
+        <field name="state" position="after">
+            <field name="total_planned_amount" sum="Total Planifié"/>
+            <field name="total_practical_amount" sum="Total Réalisé"/>
+            <field name="remaining_amount" sum="Total Restant"/>
+            <field name="budget_status" invisible="1"/>
+            <field name="budget_status" widget="badge" 
+                   decoration-success="budget_status == 'normal'"
+                   decoration-warning="budget_status == 'warning'"
+                   decoration-danger="budget_status in ('critical', 'exceeded')"/>
+        </field>
+    </field>
+</record>
+
+<record id="view_crossovered_budget_form_extended" model="ir.ui.view">
+    <field name="name">crossovered.budget.form.extended</field>
+    <field name="model">crossovered.budget</field>
+    <field name="inherit_id" ref="account_budget.crossovered_budget_view_form"/>
+    <field name="arch" type="xml">
+        <field name="state" position="after">
+            <group col="4" string="Résumé Budgétaire">
+                <field name="total_planned_amount" readonly="1"/>
+                <field name="total_practical_amount" readonly="1"/>
+                <field name="remaining_amount" readonly="1"/>
+                <field name="budget_status" widget="badge" readonly="1"/>
+            </group>
+        </field>
+       
+        <xpath expr="//field[@name='crossovered_budget_line']/tree//field[@name='analytic_account_id']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='crossovered_budget_line']/form//field[@name='analytic_account_id']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='crossovered_budget_line']/tree//field[@name='paid_date']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='crossovered_budget_line']/tree" position="inside">
+            <field name="revised_planned_amount"/>
+            <field name="planned_delta"/>
+        </xpath>
+        <xpath expr="//field[@name='crossovered_budget_line']/tree" position="attributes">
+            <attribute name="decoration-info">planned_delta != 0</attribute>
+        </xpath>
+    </field>
+</record>
+
+<record id="view_crossovered_budget_lines_tree_hide_analytic" model="ir.ui.view">
+    <field name="name">crossovered.budget.lines.tree.hide.analytic</field>
+    <field name="model">crossovered.budget.lines</field>
+    <field name="inherit_id" ref="account_budget.view_crossovered_budget_line_tree"/>
+    <field name="arch" type="xml">
+        <field name="analytic_account_id" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </field>
+        <xpath expr="//tree" position="inside">
+            <field name="revised_planned_amount"/>
+            <field name="planned_delta"/>
+        </xpath>
+        <xpath expr="//tree" position="attributes">
+            <attribute name="decoration-info">planned_delta != 0</attribute>
+        </xpath>
+    </field>
+    
+</record>
+
+<record id="view_crossovered_budget_lines_form_hide_analytic" model="ir.ui.view">
+    <field name="name">crossovered.budget.lines.form.hide.analytic</field>
+    <field name="model">crossovered.budget.lines</field>
+    <field name="inherit_id" ref="account_budget.view_crossovered_budget_line_form"/>
+    <field name="arch" type="xml">
+        <field name="analytic_account_id" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </field>
+        <xpath expr="//group" position="inside">
+            <field name="revised_planned_amount" readonly="1"/>
+            <field name="planned_delta" readonly="1"/>
+        </xpath>
+    </field>
+    
+</record>
+
+<record id="view_budget_post_form_hide_analytic" model="ir.ui.view">
+    <field name="name">account.budget.post.form.hide.analytic</field>
+    <field name="model">account.budget.post</field>
+    <field name="inherit_id" ref="account_budget.view_budget_post_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//field[@name='crossovered_budget_line']/tree//field[@name='analytic_account_id']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='crossovered_budget_line']/form//field[@name='analytic_account_id']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+    </field>
+    
+</record>
+
+</data>
+</openerp>

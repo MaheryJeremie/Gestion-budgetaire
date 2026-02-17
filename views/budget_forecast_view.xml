@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_budget_forecast_estimation_form" model="ir.ui.view">
+            <field name="name">budget.forecast.estimation.form</field>
+            <field name="model">budget.forecast.estimation</field>
+            <field name="arch" type="xml">
+                <form string="Estimation Budgétaire de Fin d'Année" version="7.0" create="false">
+                    <div class="oe_title" style="position: relative;width:100%;">
+                        <h1 style="display: inline-block; vertical-align: middle;">
+                            <hgroup style="display: flex; align-items: center; gap: 8px;">
+                                <label string="Estimation de Fin d'Année" class="oe_inline" style="margin-right: 10px; margin-bottom: 0; line-height: 24px;"/>
+                            </hgroup>
+                        </h1>
+                        <button name="export_forecast_to_excel" string="Exporter" type="object" class="oe_highlight" icon="gtk-go-down" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%);"/>
+                    </div>
+                    
+                    <group col="4">
+                        <field name="date_reference"/>
+                        <field name="budget_id" readonly="1"/>
+                    </group>
+                    
+                    <group string="Résumé Global" col="4">
+                        <group string="Données Actuelles">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="currency_symbol" invisible="1"/>
+                            <field name="total_planned" invisible="1"/>
+                            <field name="total_realized_to_date" invisible="1"/>
+                            <field name="estimated_year_end" invisible="1"/>
+                            <field name="estimated_remaining" invisible="1"/>
+                            <field name="total_planned_fmt" string="Budget Total" readonly="1"/>
+                            <field name="total_realized_to_date_fmt" string="Réalisé à ce jour" readonly="1"/>
+                        </group>
+                        <group string="Prévision de Fin d'Année">
+                            <field name="average_growth_rate" readonly="1"/>
+                            <field name="estimated_year_end_fmt" string="Réalisé estimé fin d'année" readonly="1"/>
+                            <field name="estimated_remaining_fmt" string="Restant estimé fin d'année" readonly="1"/>
+                            <field name="estimated_consumption_rate" readonly="1"/>
+                            <field name="estimation_status" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Filtres" col="4">
+                        <field name="budget_post_ids" widget="many2many_tags" 
+                               placeholder="Sélectionner des postes budgétaires"/>
+                        <field name="filter_status"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Détails par Poste">
+                            <field name="line_ids" nolabel="1" colspan="6" readonly="1">
+                                <tree string="Prévisions par Poste Budgétaire" 
+                                      colors="red:forecast_status=='exceeded'" editable="bottom" create="0" delete="0">
+                                    <field name="budget_post_code" string="Code Poste"/>
+                                    <field name="budget_post_id" string="Description Poste"/>
+                                    <field name="currency_symbol" invisible="1"/>
+                                    <field name="planned_amount" invisible="1"/>
+                                    <field name="realized_to_date" invisible="1"/>
+                                    <field name="estimated_year_end" invisible="1"/>
+                                    <field name="estimated_remaining" invisible="1"/>
+                                    <field name="planned_amount_fmt" string="Planifié"/>
+                                    <field name="realized_to_date_fmt" string="Réalisé à ce jour"/>
+                                    <field name="estimated_year_end_fmt" string="Réalisé fin d'année"/>
+                                    <field name="estimated_remaining_fmt" string="Reste fin d'année"/>
+                                    <field name="forecast_status" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <page string="Comptes Comptables">
+                            <field name="account_detail_ids" nolabel="1" colspan="6" readonly="1">
+                                <tree string="Détails par Compte Comptable" editable="bottom" create="0" delete="0">
+                                    <field name="budget_post_code" string="Code Poste"/>
+                                    <field name="budget_post_name" string="Description Poste"/>
+                                    <field name="account_code" string="Code Compte"/>
+                                    <field name="account_name" string="Nom Compte"/>
+                                    <field name="currency_symbol" invisible="1"/>
+                                    <field name="realized_to_date" invisible="1"/>
+                                    <field name="estimated_year_end" invisible="1"/>
+                                    <field name="realized_to_date_fmt" string="Réalisé à ce jour"/>
+                                    <field name="estimated_year_end_fmt" string="Réalisé fin d'année"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_budget_forecast_estimation" model="ir.actions.act_window">
+            <field name="name">Estimation de Fin d'Année</field>
+            <field name="res_model">budget.forecast.estimation</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="view_budget_forecast_scenario_form" model="ir.ui.view">
+            <field name="name">budget.forecast.scenario.form</field>
+            <field name="model">budget.forecast.scenario</field>
+            <field name="arch" type="xml">
+                <form string="Scénario Budgétaire de Fin d'Année" version="7.0" create="false">
+                    <div class="oe_title" style="position: relative;width:100%;">
+                        <h1 style="display: inline-block; vertical-align: middle;">
+                            <hgroup style="display: flex; align-items: center; gap: 8px;">
+                                <label string="Scénarios de Fin d'Année" class="oe_inline" style="margin-right: 10px; margin-bottom: 0; line-height: 24px;"/>
+                            </hgroup>
+                        </h1>
+                        <button name="export_scenario_to_excel" string="Exporter" type="object" class="oe_highlight" icon="gtk-go-down" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%);"/>
+                    </div>
+                    
+                    <group col="4">
+                        <field name="date_reference"/>
+                        <field name="budget_id" readonly="1"/>
+                    </group>
+                    
+                    <group string="Configuration du Scénario" col="4">
+                        <field name="calculation_method" widget="radio"/>
+                        <field name="custom_rate" 
+                               attrs="{'invisible': [('calculation_method', '!=', 'custom')], 
+                                       'required': [('calculation_method', '=', 'custom')]}"/>
+                    </group>
+                    
+                    <group string="Explication de la Méthode">
+                        <field name="method_explanation" widget="html" nolabel="1" colspan="4"/>
+                    </group>
+                    
+                    <group string="Résumé Global" col="4">
+                        <group string="Données Actuelles">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="currency_symbol" invisible="1"/>
+                            <field name="total_planned" invisible="1"/>
+                            <field name="total_realized_to_date" invisible="1"/>
+                            <field name="scenario_year_end" invisible="1"/>
+                            <field name="scenario_remaining" invisible="1"/>
+                            <field name="total_planned_fmt" string="Budget Total" readonly="1"/>
+                            <field name="total_realized_to_date_fmt" string="Réalisé à ce jour" readonly="1"/>
+                        </group>
+                        <group string="Projection du Scénario">
+                            <field name="scenario_year_end_fmt" string="Réalisé estimé fin d'année" readonly="1"/>
+                            <field name="scenario_remaining_fmt" string="Restant estimé fin d'année" readonly="1"/>
+                            <field name="scenario_consumption_rate" readonly="1"/>
+                            <field name="scenario_status" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Filtres" col="4">
+                        <field name="budget_post_ids" widget="many2many_tags" 
+                               placeholder="Sélectionner des postes budgétaires"/>
+                        <field name="filter_status"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Détails par Poste">
+                            <field name="line_ids" nolabel="1" colspan="6" readonly="1">
+                                <tree string="Scénarios par Poste Budgétaire" 
+                                      colors="red:forecast_status=='exceeded'" editable="bottom" create="0" delete="0">
+                                    <field name="budget_post_code" string="Code Poste"/>
+                                    <field name="budget_post_id" string="Description Poste"/>
+                                    <field name="currency_symbol" invisible="1"/>
+                                    <field name="planned_amount" invisible="1"/>
+                                    <field name="realized_to_date" invisible="1"/>
+                                    <field name="scenario_year_end" invisible="1"/>
+                                    <field name="scenario_remaining" invisible="1"/>
+                                    <field name="planned_amount_fmt" string="Planifié"/>
+                                    <field name="realized_to_date_fmt" string="Réalisé à ce jour"/>
+                                    <field name="scenario_year_end_fmt" string="Réalisé fin d'année"/>
+                                    <field name="scenario_remaining_fmt" string="Reste fin d'année"/>
+                                    <field name="forecast_status" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <page string="Comptes Comptables">
+                            <field name="account_detail_ids" nolabel="1" colspan="6" readonly="1">
+                                <tree string="Détails par Compte Comptable" editable="bottom" create="0" delete="0">
+                                    <field name="budget_post_code" string="Code Poste"/>
+                                    <field name="budget_post_name" string="Description Poste"/>
+                                    <field name="account_code" string="Code Compte"/>
+                                    <field name="account_name" string="Nom Compte"/>
+                                    <field name="currency_symbol" invisible="1"/>
+                                    <field name="realized_to_date" invisible="1"/>
+                                    <field name="scenario_year_end" invisible="1"/>
+                                    <field name="realized_to_date_fmt" string="Réalisé à ce jour"/>
+                                    <field name="scenario_year_end_fmt" string="Réalisé fin d'année"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_budget_forecast_scenario" model="ir.actions.act_window">
+            <field name="name">Scénarios de Fin d'Année</field>
+            <field name="res_model">budget.forecast.scenario</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{}</field>
+        </record>
+
+    </data>
+</openerp>
